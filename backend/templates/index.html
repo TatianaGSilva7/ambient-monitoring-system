@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block conteudo %}
+
+<div class="barra-acoes">
+    <a class="botao botao-primario" href="{{ url_for('novo_cliente_form') }}">Novo Cliente</a>
+</div>
+
+<h2>Lista de Registros</h2>
+
+<table class="tabela">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Telefone</th>
+            <th>Endereço</th>
+            <th>E-mail</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% if clientes|length == 0 %}
+            <tr><td colspan="6" class="vazio">Nenhum cliente cadastrado.</td></tr>
+        {% else %}
+            {% for c in clientes %}
+                <tr>
+                    <td>{{ c.id }}</td>
+                    <td>{{ c.nome }}</td>
+                    <td>{{ c.telefone }}</td>
+                    <td>{{ c.endereco }}</td>
+                    <td>{{ c.email }}</td>
+                    <td class="acoes">
+                        <a class="botao botao-secundario" href="{{ url_for('editar_cliente_form', cliente_id=c.id) }}">Editar</a>
+                        <a class="botao botao-perigo" 
+                           href="{{ url_for('excluir_cliente', cliente_id=c.id) }}"
+                           onclick="return confirmarExclusao('{{ c.nome }}');">Excluir</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        {% endif %}
+    </tbody>
+</table>
+
+{% endblock %}
