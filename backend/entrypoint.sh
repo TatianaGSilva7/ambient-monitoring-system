@@ -1,9 +1,8 @@
-#!/bin/sh
 set -e
 
-echo "[ENTRYPOINT] aguardando MySQL ficar pronto.."
+echo "[ENTRYPOINT] Aguardando MySQL estar pronto..."
 
-python wait_for_db.py
+python wait_for_db_py
 
-echo "[ENTRYPOINT] Iniciando Flask..."
+echo "[ENTRYPOINT] MySQL está pronto. Iniciando o servidor Flask..."
 python app.py

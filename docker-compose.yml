@@ -1,62 +1,62 @@
 services:
+  mysql:
+    image: mysql:8.0
+    container_name: cadastro_mysql
+    restart: unless-stopped
 
-mysql:
-  image: mysql:8.0
-  container_name: cadastro_mysql
-  restart: unless-stopped
+    env_file:
+      - .env
 
-  env_file:
-    - .env_file
+    environment:
+      MYSQL_ROOT_PASSWORD: $[MYSQL_ROOT_PASSWORD]
+      MYSQL_DATABASE: $[MSQL_DATABASE]
+      MYSQL_USER: $[MYSQL_USER]
+      MYSQL_PASSWORD: $[MYSQL_PASSWORD]
 
-  environment:
-    MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
-    MYSQL_DATABASE: ${MYSQL_DATABASE}
-    MYSQL_USER: ${MYSQL_USER}
-    MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    ports:
+      - "3316:3306"
 
-  ports:
-    -"3316:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./mysql/init:/docker-entrypoint-initdb.d
 
-  volumes:
-    - mysql_data:/var/lib/mysql
-    - ./mysql/init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "mysqlladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      star_period: 25s
 
+  backend:
+    build:
+     context: ./backend
+    container_name: cadastro_backend
+    restart: unless-stopped
 
-  healthcheck:
-    test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.01 -u root -p$$MYSQL_ROOT_PASSWORD || exit 1"]
-    interval: 5s
-    timeout: 5s
-    retries: 30
-    start_period: 25s
+    env_file:
+      - .env
 
-backend: 
-  build:
-    context: ./backend
-  container_name: cadastro_backend
-  restart: unless-stopped
+    depends_on:
+      mysql:
+       condition: service_healthy
 
-  env_file:
-    - .env
+    environment:
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: ${DB_NAME}
+      FLASK_SECRET_KEY: ${FLASK_SECRET_KEY}
+      FLASK_DEBUG: ${FLASK_DEBUG}
 
-  depends_on:
-    mysql:
-      condition: service_healty
+    ports:
+      - "5000:5000"
 
-  environment:
-    DB_HOST: ${DB_HOST}
-    DB_PORT: ${DB_PORT}
-    DB_USER: ${DB_USER}
-    DB_PASSWORD: ${DB_PASSWORD}
-    DB_NAME: ${DB_NAME}
-    FLASK_SECRET_KEY: ${FLASK_SECRET_KEY}
-    FLASK_DEBUG: ${FLASK_DEBUG}
-
-  ports:
-    - "5000:5000"
-
-  volumes:
-    - ./backend:/app
+    volumes:
+      - ./backend:/app
 
 volumes:
-  mysql_data:
-  
+    mysql_data:            
+
+
+       

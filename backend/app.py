@@ -3,14 +3,15 @@ from flask import Flask, render_template, request, redirect, url_for, flash
 from db import conectar
 
 from config import SECRET_KEY, FLASK_DEBUG
+import requests
+import random
+import time
+
 
 app = Flask(__name__)
 
 app.secret_key = SECRET_KEY
 
-import requests
-import random
-import time
 
 
 API_KEY = "P9K9YHAIT9CILPVN"
