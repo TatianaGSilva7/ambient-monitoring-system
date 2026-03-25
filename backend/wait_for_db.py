@@ -18,11 +18,9 @@ def tentar_conectar():
     
     conexao.close()
     
-if __name__ == "__main__":
+if __name__ == '__main__':
     max_tentativas = 30
-    
     intervalo = 2
-    
     
     for tentativa in range(1, max_tentativas + 1):
         try:
@@ -32,7 +30,7 @@ if __name__ == "__main__":
             
             print("[wait_for_db] MySQL disponivel!")
             
-            sys.exxit(0)
+            sys.exit(0)
             
         except Exception as e:
             print(f"[wait_for_db] Mysql ainda não disponivel: {e}")

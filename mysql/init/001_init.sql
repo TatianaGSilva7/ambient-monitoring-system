@@ -6,7 +6,7 @@ CREATE TABLE IF NOT EXISTS registros (
 
     temperatura VARCHAR(120) NOT NULL,
 
-    umidade VARCHAR(120) NOT NULL
+    umidade VARCHAR(120) NOT NULL,
 
     PRIMARY KEY (id)
 );
@@ -16,6 +16,4 @@ INSERT INTO registros (temperatura, umidade)
 VALUES (
     '45',
     '78'
-
-
 );

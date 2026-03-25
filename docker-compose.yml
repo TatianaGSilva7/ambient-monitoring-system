@@ -8,10 +8,10 @@ services:
       - .env
 
     environment:
-      MYSQL_ROOT_PASSWORD: $[MYSQL_ROOT_PASSWORD]
-      MYSQL_DATABASE: $[MSQL_DATABASE]
-      MYSQL_USER: $[MYSQL_USER]
-      MYSQL_PASSWORD: $[MYSQL_PASSWORD]
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
 
     ports:
       - "3316:3306"
@@ -21,11 +21,11 @@ services:
       - ./mysql/init:/docker-entrypoint-initdb.d
 
     healthcheck:
-      test: ["CMD-SHELL", "mysqlladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD || exit 1"]
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD || exit 1"]
       interval: 5s
       timeout: 5s
       retries: 30
-      star_period: 25s
+      start_period: 25s
 
   backend:
     build:

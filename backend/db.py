@@ -1,6 +1,6 @@
 import mysql.connector
 
-from config import DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DP_NAME
+from config import DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME
 
 def conectar():
     conexao = mysql.connector.connect(
